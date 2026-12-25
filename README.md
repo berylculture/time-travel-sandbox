@@ -2,6 +2,8 @@
 
 用 LLM 玩的历史改写沙盒。选一个年份切进去，做决策，看历史怎么被改写。
 
+[![Stars](https://img.shields.io/github/stars/berylculture/time-travel-sandbox?style=flat&label=stars)](https://github.com/berylculture/time-travel-sandbox/stargazers)
+[![Forks](https://img.shields.io/github/forks/berylculture/time-travel-sandbox?style=flat&label=forks)](https://github.com/berylculture/time-travel-sandbox/forks)
 ![tech](https://img.shields.io/badge/stack-Flask%20%2B%20vanilla%20JS-2b6cb0)
 
 ## 它是什么
