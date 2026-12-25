@@ -1,0 +1,219 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "hermes-agent",
+  "elements": [
+    {
+      "type": "text",
+      "id": "title1",
+      "x": 80,
+      "y": 30,
+      "width": 300,
+      "height": 30,
+      "text": "移动端适配方案",
+      "fontSize": 24,
+      "fontFamily": 1,
+      "strokeColor": "#1e1e1e",
+      "originalText": "移动端适配方案",
+      "autoResize": true
+    },
+    {
+      "type": "text",
+      "id": "subtitle1",
+      "x": 80,
+      "y": 68,
+      "width": 400,
+      "height": 20,
+      "text": "左侧：默认主界面 | 右侧：仪表盘抽屉（点击舆图按钮滑出）",
+      "fontSize": 14,
+      "fontFamily": 1,
+      "strokeColor": "#757575",
+      "originalText": "左侧：默认主界面 | 右侧：仪表盘抽屉（点击舆图按钮滑出）",
+      "autoResize": true
+    },
+
+    {"type":"arrow","id":"a_l","x":390,"y":250,"width":80,"height":0,"points":[[0,0],[80,0]],"endArrowhead":"arrow","strokeColor":"#757575","strokeStyle":"dashed"},
+    {"type":"text","id":"tl_l","x":420,"y":230,"width":30,"height":16,"text":"vs","fontSize":14,"fontFamily":1,"strokeColor":"#757575","originalText":"vs","autoResize":true},
+
+    {"type":"arrow","id":"a_r","x":620,"y":250,"width":80,"height":0,"points":[[0,0],[80,0]],"endArrowhead":"arrow","strokeColor":"#757575","strokeStyle":"dashed"},
+    {"type":"text","id":"tl_r","x":650,"y":230,"width":30,"height":16,"text":"vs","fontSize":14,"fontFamily":1,"strokeColor":"#757575","originalText":"vs","autoResize":true},
+
+    {"type":"text","id":"tl3","x":1050,"y":68,"width":200,"height":20,"text":"（点击舆图按钮后）","fontSize":14,"fontFamily":1,"strokeColor":"#757575","originalText":"（点击舆图按钮后）","autoResize":true},
+
+    {"type":"text","id":"tl4","x":50,"y":108,"width":120,"height":20,"text":"默认主界面","fontSize":16,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"默认主界面","autoResize":true},
+    {"type":"text","id":"tl5","x":420,"y":108,"width":120,"height":20,"text":"交互状态","fontSize":16,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"交互状态","autoResize":true},
+    {"type":"text","id":"tl6","x":820,"y":108,"width":120,"height":20,"text":"仪表盘抽屉","fontSize":16,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"仪表盘抽屉","autoResize":true},
+
+    {"type":"text","id":"tl7","x":920,"y":168,"width":120,"height":16,"text":"对话区被推至左侧","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"对话区被推至左侧","autoResize":true},
+
+    {"type":"text","id":"tl8","x":920,"y":188,"width":120,"height":16,"text":"（或毛玻璃覆盖）","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"（或毛玻璃覆盖）","autoResize":true},
+
+    {"type":"text","id":"tl9","x":380,"y":168,"width":120,"height":16,"text":"选项面板展开时","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"选项面板展开时","autoResize":true},
+
+    {"type":"text","id":"tl10","x":380,"y":188,"width":120,"height":16,"text":"输入框键盘弹起","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"输入框键盘弹起","autoResize":true},
+
+    {"type":"text","id":"tl11","x":50,"y":480,"width":180,"height":16,"text":"底部固定：输入框 + 呈递按钮","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"底部固定：输入框 + 呈递按钮","autoResize":true},
+
+    {"type":"text","id":"tl12","x":50,"y":500,"width":180,"height":16,"text":"键盘弹起时自动上移","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"键盘弹起时自动上移","autoResize":true},
+
+    {"type":"text","id":"tl13","x":250,"y":480,"width":140,"height":16,"text":"选项始终在输入框上方","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"选项始终在输入框上方","autoResize":true},
+
+    {"type":"text","id":"tl14","x":250,"y":500,"width":140,"height":16,"text":"不随键盘滚动消失","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"不随键盘滚动消失","autoResize":true},
+
+    {"type":"text","id":"tl15","x":1030,"y":440,"width":130,"height":16,"text":"仪表盘全屏覆盖","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"仪表盘全屏覆盖","autoResize":true},
+
+    {"type":"text","id":"tl16","x":1030,"y":460,"width":130,"height":16,"text":"从右侧滑入动画","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"从右侧滑入动画","autoResize":true},
+
+    {"type":"text","id":"tl17","x":1030,"y":480,"width":130,"height":16,"text":"顶部关闭按钮返回","fontSize":12,"fontFamily":1,"strokeColor":"#757575","originalText":"顶部关闭按钮返回","autoResize":true},
+
+    {"type":"text","id":"legend_title","x":50,"y":540,"width":100,"height":20,"text":"图例","fontSize":16,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"图例","autoResize":true},
+
+    {"type":"rectangle","id":"legend_red","x":50,"y":570,"width":20,"height":14,"backgroundColor":"#ff8787","fillStyle":"solid","roundness":{"type":3}},
+    {"type":"text","id":"legend_red_t","x":80,"y":568,"width":80,"height":16,"text":"顶栏","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"顶栏","autoResize":true},
+
+    {"type":"rectangle","id":"legend_beige","x":160,"y":570,"width":20,"height":14,"backgroundColor":"#f5efe6","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9"},
+    {"type":"text","id":"legend_beige_t","x":190,"y":568,"width":80,"height":16,"text":"对话区","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"对话区","autoResize":true},
+
+    {"type":"rectangle","id":"legend_gold","x":300,"y":570,"width":20,"height":14,"backgroundColor":"#c9a84c","fillStyle":"solid","roundness":{"type":3}},
+    {"type":"text","id":"legend_gold_t","x":330,"y":568,"width":80,"height":16,"text":"输入区","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"输入区","autoResize":true},
+
+    {"type":"rectangle","id":"legend_dark","x":440,"y":570,"width":20,"height":14,"backgroundColor":"#1f1814","fillStyle":"solid","roundness":{"type":3}},
+    {"type":"text","id":"legend_dark_t","x":470,"y":568,"width":80,"height":16,"text":"仪表盘","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"仪表盘","autoResize":true},
+
+    {"type":"rectangle","id":"legend_dashed","x":580,"y":570,"width":20,"height":14,"backgroundColor":"transparent","fillStyle":"solid","roundness":{"type":3},"strokeStyle":"dashed"},
+    {"type":"text","id":"legend_dashed_t","x":610,"y":568,"width":120,"height":16,"text":"选项面板（弹出）","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"选项面板（弹出）","autoResize":true},
+
+    {"type":"rectangle","id":"legend_blue","x":750,"y":570,"width":20,"height":14,"backgroundColor":"#a5d8ff","fillStyle":"solid","roundness":{"type":3}},
+    {"type":"text","id":"legend_blue_t","x":780,"y":568,"width":120,"height":16,"text":"覆盖层/抽屉背景","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"覆盖层/抽屉背景","autoResize":true},
+
+    {"type":"rectangle","id":"legend_branch","x":50,"y":596,"width":20,"height":14,"backgroundColor":"#d0bfff","fillStyle":"solid","roundness":{"type":3}},
+    {"type":"text","id":"legend_branch_t","x":80,"y":594,"width":100,"height":16,"text":"分支选择器","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"分支选择器","autoResize":true},
+
+    {"type":"rectangle","id":"legend_green","x":200,"y":596,"width":20,"height":14,"backgroundColor":"#b2f2bb","fillStyle":"solid","roundness":{"type":3}},
+    {"type":"text","id":"legend_green_t","x":230,"y":594,"width":80,"height":16,"text":"统计指标","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"统计指标","autoResize":true},
+
+
+
+    {"type":"text","id":"sc1_label","x":50,"y":630,"width":300,"height":20,"text":"尺寸：手机竖屏（~390x844）","fontSize":14,"fontFamily":1,"strokeColor":"#757575","originalText":"尺寸：手机竖屏（~390x844）","autoResize":true},
+
+
+
+    {"type":"rectangle","id":"phone_bg_1","x":620,"y":108,"width":170,"height":400,"backgroundColor":"#f5efe6","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9"},
+
+    {"type":"rectangle","id":"phone_bg_2","x":820,"y":108,"width":310,"height":400,"backgroundColor":"#f5efe6","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9"},
+
+    {"type":"rectangle","id":"phone_bg_0","x":50,"y":108,"width":170,"height":400,"backgroundColor":"#f5efe6","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9"},
+
+    {"type":"text","id":"phone_bg_0_title","x":30,"y":130,"width":50,"height":16,"text":"#1","fontSize":14,"fontFamily":1,"strokeColor":"#757575","originalText":"#1","autoResize":true},
+    {"type":"text","id":"phone_bg_1_title","x":600,"y":130,"width":50,"height":16,"text":"#2","fontSize":14,"fontFamily":1,"strokeColor":"#757575","originalText":"#2","autoResize":true},
+    {"type":"text","id":"phone_bg_2_title","x":800,"y":130,"width":50,"height":16,"text":"#3","fontSize":14,"fontFamily":1,"strokeColor":"#757575","originalText":"#3","autoResize":true},
+
+    {"type":"rectangle","id":"topbar_0","x":56,"y":114,"width":158,"height":28,"backgroundColor":"#ff8787","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#c92a2a"},
+    {"type":"text","id":"topbar_0_t","x":65,"y":118,"width":140,"height":20,"text":"[存档库]  御批  [舆图]","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"[存档库]  御批  [舆图]","autoResize":true,"containerId":"topbar_0"},
+
+    {"type":"rectangle","id":"msgarea_0","x":56,"y":148,"width":158,"height":250,"backgroundColor":"#f5efe6","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9"},
+
+    {"type":"ellipse","id":"avatar1_0","x":62,"y":156,"width":16,"height":16,"backgroundColor":"#c92a2a","fillStyle":"solid","strokeColor":"#c9a84c"},
+    {"type":"text","id":"avatar1_0_t","x":84,"y":156,"width":100,"height":14,"text":"幕僚呈报文本……","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"幕僚呈报文本……","autoResize":true},
+
+    {"type":"ellipse","id":"avatar2_0","x":196,"y":186,"width":16,"height":16,"backgroundColor":"#c9a84c","fillStyle":"solid","strokeColor":"#c9a84c"},
+    {"type":"text","id":"avatar2_0_t","x":128,"y":186,"width":60,"height":14,"text":"朕选B……","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"朕选B……","autoResize":true},
+
+    {"type":"ellipse","id":"avatar3_0","x":62,"y":216,"width":16,"height":16,"backgroundColor":"#c92a2a","fillStyle":"solid","strokeColor":"#c9a84c"},
+    {"type":"text","id":"avatar3_0_t","x":84,"y":216,"width":120,"height":14,"text":"幕僚回应……","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"幕僚回应……","autoResize":true},
+
+    {"type":"rectangle","id":"options_0","x":68,"y":248,"width":134,"height":66,"backgroundColor":"#fcf8f0","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9","strokeStyle":"dashed"},
+    {"type":"text","id":"options_0_t","x":72,"y":252,"width":120,"height":12,"text":"[A] 剿匪不动和珅","fontSize":9,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"[A] 剿匪不动和珅","autoResize":true},
+    {"type":"text","id":"options_0_t2","x":72,"y":268,"width":120,"height":12,"text":"[B] 密查账目","fontSize":9,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"[B] 密查账目","autoResize":true},
+    {"type":"text","id":"options_0_t3","x":72,"y":284,"width":120,"height":12,"text":"[C] 招揽西洋技师","fontSize":9,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"[C] 招揽西洋技师","autoResize":true},
+    {"type":"text","id":"options_0_t4","x":72,"y":300,"width":120,"height":12,"text":"或 另 有 主 意","fontSize":9,"fontFamily":1,"strokeColor":"#757575","originalText":"或 另 有 主 意","autoResize":true},
+
+    {"type":"rectangle","id":"options_hl","x":68,"y":248,"width":4,"height":66,"backgroundColor":"#c9a84c","fillStyle":"solid","strokeColor":"#c9a84c","roundness":{"type":3}},
+
+    {"type":"rectangle","id":"input_0","x":56,"y":404,"width":158,"height":34,"backgroundColor":"#c9a84c","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#8b6914"},
+    {"type":"text","id":"input_0_t","x":80,"y":412,"width":60,"height":14,"text":"输入框  |呈递|","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"输入框  |呈递|","autoResize":true,"containerId":"input_0"},
+
+    {"type":"rectangle","id":"input_hl","x":56,"y":404,"width":158,"height":2,"backgroundColor":"#d4c5a9","fillStyle":"solid","strokeColor":"#d4c5a9"},
+
+    {"type":"arrow","id":"a_options_msg","x":130,"y":314,"width":10,"height":15,"endArrowhead":"arrow","points":[[0,0],[0,15]],"strokeColor":"#c9a84c","strokeStyle":"dashed"},
+
+    {"type":"text","id":"options_note","x":56,"y":332,"width":158,"height":14,"text":"选项始终在输入框上方","fontSize":10,"fontFamily":1,"strokeColor":"#c9a84c","originalText":"选项始终在输入框上方","autoResize":true},
+
+    {"type":"arrow","id":"keyboard_arrow","x":120,"y":420,"width":0,"height":40,"endArrowhead":"arrow","points":[[0,0],[0,40]],"strokeColor":"#c9a84c","strokeStyle":"dashed"},
+    {"type":"text","id":"keyboard_note","x":70,"y":462,"width":120,"height":14,"text":"键盘弹起上推","fontSize":10,"fontFamily":1,"strokeColor":"#c9a84c","originalText":"键盘弹起上推","autoResize":true},
+
+
+
+    {"type":"rectangle","id":"topbar_1","x":626,"y":114,"width":158,"height":28,"backgroundColor":"#ff8787","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#c92a2a"},
+    {"type":"text","id":"topbar_1_t","x":635,"y":118,"width":140,"height":20,"text":"[存档库]  御批  [舆图]","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"[存档库]  御批  [舆图]","autoResize":true,"containerId":"topbar_1"},
+
+    {"type":"rectangle","id":"msgarea_1","x":626,"y":148,"width":158,"height":220,"backgroundColor":"#f5efe6","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9"},
+
+    {"type":"ellipse","id":"avatar1_1","x":632,"y":156,"width":16,"height":16,"backgroundColor":"#c92a2a","fillStyle":"solid","strokeColor":"#c9a84c"},
+    {"type":"text","id":"avatar1_1_t","x":654,"y":156,"width":80,"height":14,"text":"等待输入……","fontSize":10,"fontFamily":1,"strokeColor":"#757575","originalText":"等待输入……","autoResize":true},
+
+    {"type":"rectangle","id":"input_1","x":626,"y":374,"width":158,"height":34,"backgroundColor":"#c9a84c","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#8b6914"},
+    {"type":"text","id":"input_1_t","x":650,"y":382,"width":60,"height":14,"text":"输入框  |呈递|","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"输入框  |呈递|","autoResize":true,"containerId":"input_1"},
+
+    {"type":"text","id":"input_1_note","x":636,"y":412,"width":140,"height":14,"text":"键盘没弹起：输入框在底部","fontSize":10,"fontFamily":1,"strokeColor":"#757575","originalText":"键盘没弹起：输入框在底部","autoResize":true},
+
+    {"type":"text","id":"sc2_title","x":626,"y":440,"width":140,"height":16,"text":"弹出选项面板时","fontSize":12,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"弹出选项面板时","autoResize":true},
+
+    {"type":"rectangle","id":"options_wide","x":630,"y":460,"width":150,"height":40,"backgroundColor":"#fcf8f0","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#d4c5a9","strokeStyle":"dashed"},
+    {"type":"text","id":"options_wide_t","x":634,"y":464,"width":140,"height":12,"text":"[A] 选项一","fontSize":9,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"[A] 选项一","autoResize":true},
+    {"type":"text","id":"options_wide_t2","x":634,"y":478,"width":140,"height":12,"text":"[B] 选项二","fontSize":9,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"[B] 选项二","autoResize":true},
+    {"type":"rectangle","id":"options_wide_hl","x":630,"y":460,"width":4,"height":40,"backgroundColor":"#c9a84c","fillStyle":"solid","strokeColor":"#c9a84c","roundness":{"type":3}},
+
+    {"type":"rectangle","id":"dash_panel","x":826,"y":114,"width":298,"height":394,"backgroundColor":"#1f1814","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#c9a84c"},
+
+    {"type":"text","id":"dash_close","x":1050,"y":118,"width":50,"height":16,"text":"[关闭]","fontSize":12,"fontFamily":1,"strokeColor":"#c9a84c","originalText":"[关闭]","autoResize":true},
+
+    {"type":"text","id":"dash_title","x":870,"y":120,"width":100,"height":18,"text":"舆 图 房","fontSize":14,"fontFamily":1,"strokeColor":"#c9a84c","originalText":"舆 图 房","autoResize":true,"textAlign":"center"},
+
+    {"type":"text","id":"dash_identity","x":870,"y":140,"width":100,"height":14,"text":"嘉庆帝 · 颙琰","fontSize":10,"fontFamily":1,"strokeColor":"#e8d48b","originalText":"嘉庆帝 · 颙琰","autoResize":true,"textAlign":"center"},
+
+    {"type":"rectangle","id":"dash_divider1","x":840,"y":158,"width":270,"height":1,"backgroundColor":"#c9a84c","fillStyle":"solid","strokeColor":"#c9a84c","opacity":30},
+
+    {"type":"text","id":"dash_sec1","x":840,"y":168,"width":60,"height":16,"text":"资 源","fontSize":12,"fontFamily":1,"strokeColor":"#e8d48b","originalText":"资 源","autoResize":true,"opacity":70},
+
+    {"type":"rectangle","id":"dash_stat_bg1","x":840,"y":186,"width":270,"height":80,"backgroundColor":"#ffffff","fillStyle":"solid","roundness":{"type":3},"opacity":3,"strokeColor":"#c9a84c","opacity":15},
+
+    {"type":"text","id":"dash_stat1","x":848,"y":190,"width":250,"height":12,"text":"国库             4300万两","fontSize":10,"fontFamily":1,"strokeColor":"#b0a090","originalText":"国库             4300万两","autoResize":true},
+    {"type":"rectangle","id":"bar1","x":848,"y":204,"width":248,"height":6,"backgroundColor":"#ffffff","fillStyle":"solid","roundness":{"type":3},"opacity":6},
+    {"type":"rectangle","id":"bar1_fill","x":848,"y":204,"width":180,"height":6,"backgroundColor":"#7ab87a","fillStyle":"solid","roundness":{"type":3}},
+
+    {"type":"text","id":"dash_stat2","x":848,"y":218,"width":250,"height":12,"text":"军力指数        78/100","fontSize":10,"fontFamily":1,"strokeColor":"#b0a090","originalText":"军力指数        78/100","autoResize":true},
+    {"type":"rectangle","id":"bar2","x":848,"y":232,"width":248,"height":6,"backgroundColor":"#ffffff","fillStyle":"solid","roundness":{"type":3},"opacity":6},
+    {"type":"rectangle","id":"bar2_fill","x":848,"y":232,"width":200,"height":6,"backgroundColor":"#7ab87a","fillStyle":"solid","roundness":{"type":3}},
+
+    {"type":"text","id":"dash_sec2","x":840,"y":280,"width":60,"height":16,"text":"军 事","fontSize":12,"fontFamily":1,"strokeColor":"#e8d48b","originalText":"军 事","autoResize":true,"opacity":70},
+
+    {"type":"text","id":"dash_stat3","x":848,"y":300,"width":250,"height":12,"text":"海军吨位         75/100","fontSize":10,"fontFamily":1,"strokeColor":"#b0a090","originalText":"海军吨位         75/100","autoResize":true},
+    {"type":"rectangle","id":"bar3","x":848,"y":314,"width":248,"height":6,"backgroundColor":"#ffffff","fillStyle":"solid","roundness":{"type":3},"opacity":6},
+    {"type":"rectangle","id":"bar3_fill","x":848,"y":314,"width":190,"height":6,"backgroundColor":"#7ab87a","fillStyle":"solid","roundness":{"type":3}},
+
+    {"type":"text","id":"dash_sec3","x":840,"y":338,"width":60,"height":16,"text":"年 表","fontSize":12,"fontFamily":1,"strokeColor":"#e8d48b","originalText":"年 表","autoResize":true,"opacity":70},
+
+    {"type":"text","id":"dash_timeline1","x":848,"y":358,"width":250,"height":12,"text":"1796  穿越为嘉庆帝 · 白莲教乱","fontSize":10,"fontFamily":1,"strokeColor":"#a09080","originalText":"1796  穿越为嘉庆帝 · 白莲教乱","autoResize":true},
+    {"type":"text","id":"dash_timeline2","x":848,"y":374,"width":250,"height":12,"text":"1797  密查和珅军饷","fontSize":10,"fontFamily":1,"strokeColor":"#a09080","originalText":"1797  密查和珅军饷","autoResize":true},
+
+    {"type":"text","id":"dash_sec4","x":840,"y":400,"width":60,"height":16,"text":"分 支","fontSize":12,"fontFamily":1,"strokeColor":"#e8d48b","originalText":"分 支","autoResize":true,"opacity":70},
+
+    {"type":"rectangle","id":"branch_btn1","x":848,"y":420,"width":70,"height":24,"backgroundColor":"#d0bfff","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#9775fa"},
+    {"type":"text","id":"branch_btn1_t","x":855,"y":424,"width":56,"height":14,"text":"初始线","fontSize":10,"fontFamily":1,"strokeColor":"#1e1e1e","originalText":"初始线","autoResize":true,"containerId":"branch_btn1"},
+
+    {"type":"rectangle","id":"branch_btn2","x":928,"y":420,"width":70,"height":24,"backgroundColor":"transparent","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#c9a84c","strokeStyle":"dashed"},
+    {"type":"text","id":"branch_btn2_t","x":935,"y":424,"width":56,"height":14,"text":"如果选B","fontSize":10,"fontFamily":1,"strokeColor":"#c9a84c","originalText":"如果选B","autoResize":true,"containerId":"branch_btn2"},
+
+    {"type":"rectangle","id":"branch_add","x":1008,"y":420,"width":30,"height":24,"backgroundColor":"transparent","fillStyle":"solid","roundness":{"type":3},"strokeColor":"#c9a84c"},
+    {"type":"text","id":"branch_add_t","x":1015,"y":424,"width":16,"height":14,"text":"+","fontSize":14,"fontFamily":1,"strokeColor":"#c9a84c","originalText":"+","autoResize":true,"containerId":"branch_add"},
+
+    {"type":"rectangle","id":"dash_overlay","x":826,"y":114,"width":298,"height":394,"backgroundColor":"#a5d8ff","fillStyle":"solid","roundness":{"type":3},"opacity":8,"strokeColor":"#a5d8ff"},
+
+    {"type":"arrow","id":"slide_arrow","x":1120,"y":310,"width":0,"height":80,"endArrowhead":"arrow","points":[[0,0],[0,-80]],"strokeColor":"#a5d8ff","strokeStyle":"dashed"},
+    {"type":"text","id":"slide_note","x":1100,"y":320,"width":60,"height":40,"text":"从右侧\n滑入","fontSize":10,"fontFamily":1,"strokeColor":"#a5d8ff","originalText":"从右侧\n滑入","autoResize":true,"textAlign":"center"}
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>穿越沙盒 · 登临</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .login-page {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; background: var(--bg-dark);
+  }
+  .login-card {
+    width: 380px; max-width: 90vw;
+    background: var(--bg-panel); border-radius: 16px;
+    border: 2px solid var(--gold); overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .login-header {
+    padding: 28px 28px 20px;
+    background: linear-gradient(135deg, var(--red-deep), var(--red));
+    color: #f0e6d0; text-align: center;
+    border-bottom: 2px solid var(--gold);
+  }
+  .login-header h1 { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 24px; letter-spacing: 8px; }
+  .login-header p { font-size: 13px; opacity: 0.7; margin-top: 6px; letter-spacing: 2px; }
+  .login-body { padding: 28px; }
+  .login-body .field { margin-bottom: 18px; }
+  .login-body label { display: block; font-size: 13px; color: var(--ink); margin-bottom: 6px; font-weight: 500; }
+  .login-body input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 14px; font-family: inherit;
+    color: var(--text-body); background: white; transition: border-color 0.2s;
+  }
+  .login-body input:focus { outline: none; border-color: var(--gold); }
+  .login-body .btn-login {
+    width: 100%; padding: 12px;
+    background: var(--red); color: #f0e6d0;
+    border: 2px solid var(--gold); border-radius: 8px;
+    font-family: 'Noto Serif SC', serif; font-weight: 600;
+    font-size: 16px; cursor: pointer; letter-spacing: 4px;
+    transition: background 0.2s;
+  }
+  .login-body .btn-login:hover { background: var(--red-deep); }
+  .login-body .error { color: var(--red); font-size: 13px; margin-top: 10px; text-align: center; display: none; }
+  .login-footer { text-align: center; padding: 0 28px 20px; font-size: 12px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>穿 越 沙 盒</h1>
+      <p>清 代 天 花 板 · 重 写 历 史</p>
+    </div>
+    <div class="login-body">
+      <div class="field">
+        <label>📜 帐号</label>
+        <input type="text" id="loginUsername" placeholder="输入用户名" autocomplete="username" value="admin">
+      </div>
+      <div class="field">
+        <label>🔐 密码</label>
+        <input type="password" id="loginPassword" placeholder="输入密码" autocomplete="current-password" value="admin">
+      </div>
+      <button class="btn-login" id="btnLogin" onclick="doLogin()">登 临</button>
+      <div class="error" id="loginError"></div>
+    </div>
+    <div class="login-footer">默认管理员帐号: admin / admin</div>
+  </div>
+</div>
+<script>
+const API_BASE = '';  // 同源代理，空字符串即可
+
+async function doLogin() {
+  const username = document.getElementById('loginUsername').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const btn = document.getElementById('btnLogin');
+  const errEl = document.getElementById('loginError');
+
+  if (!username || !password) {
+    errEl.textContent = '请输入用户名和密码';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '登 临 中…';
+  errEl.style.display = 'none';
+
+  try {
+    const resp = await fetch(API_BASE + '/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error(data.error || '登录失败');
+    }
+    localStorage.setItem('token', data.token);
+    localStorage.setItem('user', JSON.stringify(data.user));
+    window.location.href = 'index.html';
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = '登 临';
+  }
+}
+
+// 回车提交
+document.getElementById('loginPassword').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') doLogin();
+});
+document.getElementById('loginUsername').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('loginPassword').focus();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>穿越沙盒 · 御批管理</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root {
+  --sidebar-width: 200px;
+  --topbar-h: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.admin-page {
+  display: flex; height: 100vh; background: var(--bg-dark);
+  font-family: 'Noto Sans SC', sans-serif; color: var(--text-body);
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width); background: linear-gradient(180deg, #1f1814 0%, #15100b 100%);
+  border-right: 2px solid var(--gold); display: flex; flex-direction: column; flex-shrink: 0;
+}
+.sidebar-header {
+  padding: 20px 16px; text-align: center;
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+}
+.sidebar-header h2 {
+  font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 16px;
+  color: var(--gold); letter-spacing: 4px;
+}
+.sidebar-header .sub { font-size: 11px; color: rgba(201,168,76,0.5); margin-top: 4px; letter-spacing: 2px; }
+.sidebar-nav { flex: 1; padding: 12px 0; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px; cursor: pointer; font-size: 14px;
+  color: #a09080; transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.nav-item:hover { background: rgba(201,168,76,0.06); color: var(--gold-light); }
+.nav-item.active { background: rgba(201,168,76,0.08); border-left-color: var(--gold); color: var(--gold); }
+.sidebar-footer {
+  padding: 16px; border-top: 1px solid rgba(201,168,76,0.15);
+}
+.sidebar-footer .back-link {
+  display: flex; align-items: center; gap: 6px;
+  color: var(--text-muted); font-size: 13px; text-decoration: none; padding: 6px 8px;
+  border-radius: 6px; transition: all 0.2s;
+}
+.sidebar-footer .back-link:hover { color: var(--gold-light); background: rgba(201,168,76,0.06); }
+
+/* Main Content */
+.admin-main {
+  flex: 1; display: flex; flex-direction: column; min-width: 0;
+  background: var(--bg-panel);
+}
+.admin-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: var(--topbar-h);
+  background: linear-gradient(135deg, var(--red-deep), var(--red));
+  color: #f0e6d0; border-bottom: 2px solid var(--gold); flex-shrink: 0;
+}
+.admin-topbar h1 { font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 18px; letter-spacing: 4px; }
+.admin-topbar .user-badge { font-size: 12px; opacity: 0.7; display: flex; align-items: center; gap: 8px; }
+.admin-topbar .btn-logout {
+  background: transparent; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px;
+  color: #f0e6d0; padding: 4px 10px; cursor: pointer; font-size: 12px;
+  transition: all 0.2s; font-family: inherit; letter-spacing: 1px;
+}
+.admin-topbar .btn-logout:hover { border-color: var(--gold-light); background: rgba(255,255,255,0.06); }
+
+.admin-content {
+  flex: 1; overflow-y: auto; padding: 24px;
+}
+
+/* Tab Panels */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Cards */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; margin-bottom: 20px;
+}
+.card-title {
+  font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 15px;
+  color: var(--ink); margin-bottom: 16px; letter-spacing: 2px;
+  border-bottom: 1px dashed var(--border); padding-bottom: 10px;
+}
+
+/* Overview Grid */
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.stat-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px; text-align: center;
+}
+.stat-card .stat-icon { font-size: 28px; margin-bottom: 8px; }
+.stat-card .stat-value { font-size: 28px; font-weight: 700; color: var(--red); }
+.stat-card .stat-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; letter-spacing: 1px; }
+
+/* Status indicators */
+.status-dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+  margin-right: 6px; vertical-align: middle;
+}
+.status-dot.online { background: #6db56d; box-shadow: 0 0 6px rgba(109,181,109,0.4); }
+.status-dot.offline { background: #c06060; box-shadow: 0 0 6px rgba(192,96,96,0.4); }
+
+/* Forms */
+.form-field { margin-bottom: 16px; }
+.form-field label { display: block; font-size: 13px; color: var(--ink); margin-bottom: 6px; font-weight: 500; }
+.form-field input, .form-field select {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 8px; font-size: 14px; font-family: inherit;
+  color: var(--text-body); background: white; transition: border-color 0.2s;
+}
+.form-field input:focus, .form-field select:focus { outline: none; border-color: var(--gold); }
+.form-field .hint { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+.btn {
+  padding: 10px 20px; border-radius: 8px; font-size: 14px;
+  font-family: 'Noto Sans SC', sans-serif; cursor: pointer;
+  border: 1px solid var(--border); transition: all 0.2s;
+  letter-spacing: 1px;
+}
+.btn-primary {
+  background: var(--red); color: #f0e6d0; border-color: var(--gold);
+}
+.btn-primary:hover { background: var(--red-deep); }
+.btn-secondary {
+  background: transparent; color: var(--ink); border-color: var(--border);
+}
+.btn-secondary:hover { border-color: var(--gold); }
+.btn-danger {
+  background: transparent; color: var(--red); border-color: var(--red);
+}
+.btn-danger:hover { background: rgba(160,48,48,0.06); }
+.btn-sm { padding: 6px 12px; font-size: 12px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-row { display: flex; gap: 8px; margin-top: 12px; }
+
+/* Key display */
+.key-masked {
+  font-family: 'Courier New', monospace; font-size: 14px; padding: 8px;
+  background: #f0ece4; border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text-muted);
+}
+
+/* User Table */
+.user-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.user-table th {
+  text-align: left; padding: 10px 12px; font-weight: 600;
+  color: var(--text-muted); border-bottom: 2px solid var(--border);
+  font-size: 12px; letter-spacing: 1px;
+}
+.user-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.user-table tr:hover td { background: rgba(201,168,76,0.04); }
+.role-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 11px; font-weight: 600;
+}
+.role-badge.admin { background: rgba(160,48,48,0.1); color: var(--red); }
+.role-badge.user { background: rgba(201,168,76,0.1); color: #8a7a3a; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(26,20,16,0.8); display: flex; align-items: center;
+  justify-content: center; backdrop-filter: blur(4px);
+}
+.modal-overlay.hidden { display: none; }
+.modal-panel {
+  width: 460px; max-width: 90vw; max-height: 80vh;
+  background: var(--bg-panel); border-radius: 16px;
+  border: 2px solid var(--gold); overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.modal-header {
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--red-deep), var(--red));
+  color: #f0e6d0; border-bottom: 2px solid var(--gold);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-header h3 { font-family: 'Noto Serif SC', serif; font-weight: 700; font-size: 16px; letter-spacing: 2px; }
+.modal-close { background: transparent; border: none; color: #f0e6d0; font-size: 20px; cursor: pointer; opacity: 0.7; }
+.modal-close:hover { opacity: 1; }
+.modal-body { padding: 20px; }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 3000;
+  background: var(--bg-panel); border: 2px solid var(--gold); border-radius: 8px;
+  padding: 12px 20px; font-size: 14px; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  display: flex; align-items: center; gap: 8px;
+  animation: toastIn 0.3s ease;
+}
+.toast.success { border-color: #6db56d; }
+.toast.error { border-color: #c06060; }
+.toast.info { border-color: var(--gold); }
+@keyframes toastIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+/* System status list */
+.sys-status { list-style: none; }
+.sys-status li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0; border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.sys-status li:last-child { border-bottom: none; }
+.sys-status .label { color: var(--ink); font-weight: 500; }
+.sys-status .value { font-size: 13px; }
+
+/* Loading spinner */
+.spinner {
+  display: inline-block; width: 16px; height: 16px;
+  border: 2px solid var(--border); border-radius: 50%;
+  border-top-color: var(--gold); animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Ollama models list */
+.models-list { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.models-list span { display: inline-block; background: rgba(201,168,76,0.08); padding: 2px 6px; border-radius: 3px; margin: 2px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { width: 160px; }
+  .admin-content { padding: 16px; }
+  .overview-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 500px) {
+  .sidebar { display: none; }
+  .admin-topbar h1 { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="admin-page">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <h2>御 批 管 理</h2>
+      <div class="sub">Backstage</div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-item active" data-tab="overview" onclick="switchTab('overview')">
+        📜 概览
+      </div>
+      <div class="nav-item" data-tab="api-config" onclick="switchTab('api-config')">
+        🔑 API 配置
+      </div>
+      <div class="nav-item" data-tab="users" onclick="switchTab('users')">
+        👥 用户管理
+      </div>
+      <div class="nav-item" data-tab="system" onclick="switchTab('system')">
+        📊 系统状态
+      </div>
+    </div>
+    <div class="sidebar-footer">
+      <a href="index.html" class="back-link">← 返回游戏</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <h1>管 理 后 台</h1>
+      <div class="user-badge">
+        <span id="adminUserDisplay"></span>
+        <button class="btn-logout" onclick="doLogout()">登出</button>
+      </div>
+    </div>
+    <div class="admin-content">
+      <!-- ===== Tab: Overview ===== -->
+      <div class="tab-panel active" id="tab-overview">
+        <div class="overview-grid" id="overviewStats">
+          <div class="stat-card"><div class="stat-icon">⚙️</div><div class="stat-value" id="statBackend">—</div><div class="stat-label">后端状态</div></div>
+          <div class="stat-card"><div class="stat-icon">🤖</div><div class="stat-value" id="statOllama">—</div><div class="stat-label">Ollama</div></div>
+          <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value" id="statSaves">0</div><div class="stat-label">存档总数</div></div>
+          <div class="stat-card"><div class="stat-icon">👤</div><div class="stat-value" id="statUsers">0</div><div class="stat-label">用户总数</div></div>
+        </div>
+        <div class="card">
+          <div class="card-title">🔑 API Key 状态</div>
+          <div id="apiKeyDisplay">加载中...</div>
+        </div>
+      </div>
+
+      <!-- ===== Tab: API Config ===== -->
+      <div class="tab-panel" id="tab-api-config">
+        <div class="card">
+          <div class="card-title">DeepSeek API</div>
+          <div class="form-field">
+            <label for="deepseekKey">DeepSeek API Key</label>
+            <input type="password" id="deepseekKey" placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+            <div class="hint">用于 DeepSeek 模型调用，安全存储于服务器</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" onclick="toggleKeyVisibility()">👁 显示</button>
+            <button class="btn btn-primary btn-sm" onclick="testDeepSeek()">🔍 测试连接</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Ollama 本地模型</div>
+          <div class="form-field">
+            <label for="ollamaEndpoint">Ollama 端点</label>
+            <input type="text" id="ollamaEndpoint" placeholder="http://localhost:11434">
+            <div class="hint">本地 Ollama 服务地址，默认 http://localhost:11434</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary btn-sm" onclick="testOllamaConnection()">🔍 测试连接</button>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:20px;">
+          <button class="btn btn-primary" onclick="saveConfig()">💾 保存配置</button>
+        </div>
+      </div>
+
+      <!-- ===== Tab: Users ===== -->
+      <div class="tab-panel" id="tab-users">
+        <div class="card">
+          <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;">
+            <span>👥 用户列表</span>
+            <button class="btn btn-primary btn-sm" onclick="showCreateUserModal()">＋ 新建用户</button>
+          </div>
+          <table class="user-table">
+            <thead><tr><th>ID</th><th>用户名</th><th>角色</th><th>创建时间</th><th>操作</th></tr></thead>
+            <tbody id="userTableBody">
+              <tr><td colspan="5" style="text-align:center;padding:20px;color:var(--text-muted);">加载中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ===== Tab: System ===== -->
+      <div class="tab-panel" id="tab-system">
+        <div class="card">
+          <div class="card-title">系统运行状态</div>
+          <ul class="sys-status">
+            <li><span class="label">服务器运行时间</span><span class="value" id="sysUptime">检测中...</span></li>
+            <li><span class="label">后端端口</span><span class="value">5678</span></li>
+            <li><span class="label">数据库</span><span class="value" id="sysDb">king.db</span></li>
+            <li><span class="label">Python 版本</span><span class="value" id="sysPython">检测中...</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">Ollama 模型列表</div>
+          <div id="ollamaModelList">尚未检测</div>
+        </div>
+        <div class="card">
+          <div class="card-title">存档统计</div>
+          <ul class="sys-status">
+            <li><span class="label">总存档数</span><span class="value" id="sysSavesCount">0</span></li>
+            <li><span class="label">总用户数</span><span class="value" id="sysUsersCount">0</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Create User Modal ===== -->
+<div class="modal-overlay hidden" id="createUserModal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>➕ 新建用户</h3>
+      <button class="modal-close" onclick="hideModal('createUserModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-field">
+        <label>用户名</label>
+        <input type="text" id="newUsername" placeholder="输入用户名">
+      </div>
+      <div class="form-field">
+        <label>密码</label>
+        <input type="password" id="newPassword" placeholder="至少4位">
+      </div>
+      <div class="form-field">
+        <label>角色</label>
+        <select id="newRole">
+          <option value="user">普通用户</option>
+          <option value="admin">管理员</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="hideModal('createUserModal')">取消</button>
+        <button class="btn btn-primary" onclick="doCreateUser()">创建</button>
+      </div>
+      <div id="createUserError" style="color:var(--red);font-size:13px;margin-top:8px;display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Reset Password Modal ===== -->
+<div class="modal-overlay hidden" id="resetPwdModal">
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h3>🔑 重置密码</h3>
+      <button class="modal-close" onclick="hideModal('resetPwdModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+        重置用户 <strong id="resetPwdUsername"></strong> 的密码
+      </p>
+      <div class="form-field">
+        <label>新密码</label>
+        <input type="password" id="resetNewPassword" placeholder="至少4位">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" onclick="hideModal('resetPwdModal')">取消</button>
+        <button class="btn btn-primary" onclick="doResetPassword()">重置</button>
+      </div>
+      <div id="resetPwdError" style="color:var(--red);font-size:13px;margin-top:8px;display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Delete Confirm Modal ===== -->
+<div class="modal-overlay hidden" id="deleteConfirmModal">
+  <div class="modal-panel" style="width:380px;">
+    <div class="modal-header">
+      <h3>⚠️ 确认删除</h3>
+      <button class="modal-close" onclick="hideModal('deleteConfirmModal')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <p style="font-size:14px;margin-bottom:16px;">
+        确定要删除用户 <strong id="deleteUserDisplay"></strong>？
+      </p>
+      <p style="font-size:12px;color:var(--red);margin-bottom:16px;">
+        ⚠ 此用户的全部存档也将被删除，且不可恢复
+      </p>
+      <div class="btn-row" style="justify-content:center;">
+        <button class="btn btn-secondary" onclick="hideModal('deleteConfirmModal')">取消</button>
+        <button class="btn btn-danger" onclick="doDeleteUser()">确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== State =====
+const API_BASE = window.location.origin;
+let _deleteUserId = null;
+let _resetUserId = null;
+
+// ===== Auth Check =====
+(function() {
+  const token = localStorage.getItem('token');
+  if (!token) {
+    window.location.href = 'login.html';
+    return;
+  }
+  try {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    if (user.role !== 'admin') {
+      alert('无管理员权限');
+      window.location.href = 'index.html';
+    }
+  } catch(_) {}
+})();
+
+// ===== Helpers =====
+
+function getToken() { return localStorage.getItem('token') || ''; }
+
+function authHeaders() {
+  return {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ' + getToken(),
+  };
+}
+
+async function apiGet(path) {
+  const resp = await fetch(path, { headers: authHeaders() });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({ error: '请求失败' }));
+    throw new Error(err.error || `HTTP ${resp.status}`);
+  }
+  return resp.json();
+}
+
+async function apiPut(path, body) {
+  const resp = await fetch(path, {
+    method: 'PUT',
+    headers: authHeaders(),
+    body: JSON.stringify(body),
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({ error: '请求失败' }));
+    throw new Error(err.error || `HTTP ${resp.status}`);
+  }
+  return resp.json();
+}
+
+async function apiPost(path, body) {
+  const resp = await fetch(path, {
+    method: 'POST',
+    headers: authHeaders(),
+    body: JSON.stringify(body),
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({ error: '请求失败' }));
+    throw new Error(err.error || `HTTP ${resp.status}`);
+  }
+  return resp.json();
+}
+
+async function apiDelete(path) {
+  const resp = await fetch(path, {
+    method: 'DELETE',
+    headers: authHeaders(),
+  });
+  if (!resp.ok) {
+    const err = await resp.json().catch(() => ({ error: '请求失败' }));
+    throw new Error(err.error || `HTTP ${resp.status}`);
+  }
+  return resp.json();
+}
+
+function showToast(msg, type) {
+  type = type || 'info';
+  const existing = document.querySelectorAll('.toast');
+  existing.forEach(t => t.remove());
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+  toast.innerHTML = '<span>' + (icons[type] || 'ℹ️') + '</span><span>' + msg + '</span>';
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+function showModal(id) {
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function hideModal(id) {
+  document.getElementById(id).classList.add('hidden');
+}
+
+// ===== Tab Switching =====
+
+function switchTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.querySelector('.nav-item[data-tab="' + name + '"]').classList.add('active');
+  // refresh data for the tab
+  if (name === 'overview') loadOverview();
+  if (name === 'api-config') loadConfig();
+  if (name === 'users') loadUsers();
+  if (name === 'system') loadSystemStatus();
+}
+
+// ===== Overview =====
+
+async function loadOverview() {
+  try {
+    const config = await apiGet('/api/admin/config');
+    const apiKeyVal = config.deepseek_api_key || '未配置';
+    document.getElementById('apiKeyDisplay').innerHTML =
+      '<div class="key-masked">' + apiKeyVal + '</div>';
+    // also set the input field
+    if (document.getElementById('deepseekKey')) {
+      // don't populate password fields from masked key
+    }
+    if (config.ollama_endpoint) {
+      document.getElementById('ollamaEndpoint').value = config.ollama_endpoint;
+    }
+  } catch (e) {
+    document.getElementById('apiKeyDisplay').textContent = '加载失败: ' + e.message;
+  }
+
+  // Ollama status
+  try {
+    const ollama = await apiGet('/api/admin/ollama-status');
+    const ollamaEl = document.getElementById('statOllama');
+    if (ollama.online) {
+      ollamaEl.innerHTML = '<span class="status-dot online"></span>在线 (' + (ollama.models || []).length + ' models)';
+    } else {
+      ollamaEl.innerHTML = '<span class="status-dot offline"></span>离线';
+    }
+  } catch (e) {
+    document.getElementById('statOllama').innerHTML = '<span class="status-dot offline"></span>检测失败';
+  }
+
+  // Backend: just checking if we got config response
+  document.getElementById('statBackend').innerHTML = '<span class="status-dot online"></span>运行中';
+
+  // Counts
+  try {
+    const stats = await apiGet('/api/admin/stats');
+    document.getElementById('statSaves').textContent = stats.total_saves;
+    document.getElementById('sysSavesCount').textContent = stats.total_saves;
+  } catch (e) {
+    // fallback
+  }
+  try {
+    const users = await apiGet('/api/admin/');
+    document.getElementById('statUsers').textContent = (users.length || 0);
+    document.getElementById('sysUsersCount').textContent = (users.length || 0);
+  } catch (e) {}
+}
+
+// ===== API Config =====
+
+async function loadConfig() {
+  try {
+    const config = await apiGet('/api/admin/config');
+    if (config.ollama_endpoint) {
+      document.getElementById('ollamaEndpoint').value = config.ollama_endpoint;
+    }
+    // 安全：绝不把脱敏后的 Key 回填到可编辑输入框（否则保存时用掩码覆盖真 Key）
+    const keyEl = document.getElementById('deepseekKey');
+    if (keyEl) {
+      keyEl.value = '';
+      keyEl.placeholder = config.deepseek_api_key
+        ? '已配置（' + config.deepseek_api_key + '）· 如需更换请输入新 Key'
+        : 'sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx';
+    }
+  } catch (e) {
+    showToast('加载配置失败: ' + e.message, 'error');
+  }
+}
+
+async function saveConfig() {
+  const deepseekKey = document.getElementById('deepseekKey').value.trim();
+  const ollamaEndpoint = document.getElementById('ollamaEndpoint').value.trim();
+  const btn = document.querySelector('#tab-api-config .btn-primary');
+  btn.disabled = true;
+  btn.textContent = '保存中...';
+  try {
+    const body = {};
+    if (deepseekKey) body.deepseek_api_key = deepseekKey;
+    if (ollamaEndpoint) body.ollama_endpoint = ollamaEndpoint;
+    await apiPut('/api/admin/config', body);
+    showToast('配置已保存 ✅', 'success');
+  } catch (e) {
+    showToast('保存失败: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '💾 保存配置';
+  }
+}
+
+let _keyVisible = false;
+function toggleKeyVisibility() {
+  const input = document.getElementById('deepseekKey');
+  _keyVisible = !_keyVisible;
+  input.type = _keyVisible ? 'text' : 'password';
+}
+
+async function testDeepSeek() {
+  const key = document.getElementById('deepseekKey').value.trim();
+  const btn = document.querySelector('#tab-api-config .btn-row .btn-primary');
+  btn.disabled = true;
+  btn.textContent = '测试中...';
+  try {
+    // 仅当用户确实输入了新 Key 时才写库；输入框为空则直接用已存 Key 测试
+    if (key) {
+      await apiPut('/api/admin/config', { deepseek_api_key: key });
+    }
+    // Try a simple chat
+    const result = await apiPost('/api/llm/chat', {
+      messages: [{ role: 'user', content: '回复"连接成功"即可' }],
+      modelType: 'deepseek',
+    });
+    showToast('DeepSeek 连接成功 ✅', 'success');
+  } catch (e) {
+    showToast('DeepSeek 测试失败: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔍 测试连接';
+  }
+}
+
+async function testOllamaConnection() {
+  const endpoint = document.getElementById('ollamaEndpoint').value.trim() || 'http://localhost:11434';
+  const btn = document.querySelectorAll('#tab-api-config .btn-row .btn-secondary')[1];
+  btn.disabled = true;
+  btn.textContent = '测试中...';
+  try {
+    await apiPut('/api/admin/config', { ollama_endpoint: endpoint });
+    const status = await apiGet('/api/admin/ollama-status');
+    if (status.online) {
+      const models = status.models || [];
+      showToast('Ollama 在线 ✅ 模型: ' + models.join(', '), 'success');
+    } else {
+      showToast('Ollama 离线: ' + (status.error || '无法连接'), 'error');
+    }
+  } catch (e) {
+    showToast('Ollama 测试失败: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔍 测试连接';
+  }
+}
+
+// ===== User Management =====
+
+let _userList = [];
+
+async function loadUsers() {
+  try {
+    const users = await apiGet('/api/admin/');
+    _userList = users;
+    const tbody = document.getElementById('userTableBody');
+    let html = '';
+    for (const u of users) {
+      const roleClass = u.role === 'admin' ? 'admin' : 'user';
+      html += '<tr>';
+      html += '<td>' + u.id + '</td>';
+      html += '<td>' + u.username + '</td>';
+      html += '<td><span class="role-badge ' + roleClass + '">' + (u.role === 'admin' ? '管理员' : '用户') + '</span></td>';
+      html += '<td>' + (u.created_at || '') + '</td>';
+      html += '<td style="white-space:nowrap;">';
+      html += '<button class="btn btn-sm btn-secondary" onclick="showResetPwdModal(' + u.id + ',\'' + escapeHtml(u.username) + '\')">🔑 重置密码</button> ';
+      html += '<button class="btn btn-sm btn-danger" onclick="showDeleteConfirm(' + u.id + ',\'' + escapeHtml(u.username) + '\')">删除</button>';
+      html += '</td></tr>';
+    }
+    tbody.innerHTML = html;
+  } catch (e) {
+    document.getElementById('userTableBody').innerHTML =
+      '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--red);">加载失败: ' + e.message + '</td></tr>';
+  }
+}
+
+function showCreateUserModal() {
+  document.getElementById('newUsername').value = '';
+  document.getElementById('newPassword').value = '';
+  document.getElementById('newRole').value = 'user';
+  document.getElementById('createUserError').style.display = 'none';
+  showModal('createUserModal');
+}
+
+async function doCreateUser() {
+  const username = document.getElementById('newUsername').value.trim();
+  const password = document.getElementById('newPassword').value;
+  const role = document.getElementById('newRole').value;
+  const errEl = document.getElementById('createUserError');
+
+  if (!username || !password) {
+    errEl.textContent = '请填写用户名和密码';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  try {
+    await apiPost('/api/admin/', { username, password, role });
+    hideModal('createUserModal');
+    showToast('用户「' + username + '」已创建 ✅', 'success');
+    loadUsers();
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  }
+}
+
+function showDeleteConfirm(id, username) {
+  _deleteUserId = id;
+  document.getElementById('deleteUserDisplay').textContent = username;
+  showModal('deleteConfirmModal');
+}
+
+async function doDeleteUser() {
+  if (_deleteUserId === null) return;
+  try {
+    await apiDelete('/api/admin/' + _deleteUserId);
+    hideModal('deleteConfirmModal');
+    showToast('用户已删除', 'success');
+    _deleteUserId = null;
+    loadUsers();
+  } catch (e) {
+    showToast('删除失败: ' + e.message, 'error');
+  }
+}
+
+function showResetPwdModal(id, username) {
+  _resetUserId = id;
+  document.getElementById('resetPwdUsername').textContent = username;
+  document.getElementById('resetNewPassword').value = '';
+  document.getElementById('resetPwdError').style.display = 'none';
+  showModal('resetPwdModal');
+}
+
+async function doResetPassword() {
+  if (_resetUserId === null) return;
+  const newPwd = document.getElementById('resetNewPassword').value;
+  const errEl = document.getElementById('resetPwdError');
+
+  if (!newPwd || newPwd.length < 4) {
+    errEl.textContent = '密码至少4位';
+    errEl.style.display = 'block';
+    return;
+  }
+  errEl.style.display = 'none';
+
+  try {
+    await apiPost('/api/admin/' + _resetUserId + '/password', { new_password: newPwd });
+    hideModal('resetPwdModal');
+    showToast('密码已重置 ✅', 'success');
+    _resetUserId = null;
+  } catch (e) {
+    errEl.textContent = e.message;
+    errEl.style.display = 'block';
+  }
+}
+
+// ===== System Status =====
+
+async function loadSystemStatus() {
+  try {
+    const stats = await apiGet('/api/admin/stats');
+    document.getElementById('sysSavesCount').textContent = stats.total_saves;
+    document.getElementById('sysUsersCount').textContent = stats.total_users || '—';
+  } catch (_) {}
+  try {
+    const ollama = await apiGet('/api/admin/ollama-status');
+    const listEl = document.getElementById('ollamaModelList');
+    if (ollama.online && ollama.models && ollama.models.length > 0) {
+      listEl.innerHTML = '<div class="models-list">' + ollama.models.map(m => '<span>' + m + '</span>').join('') + '</div>';
+    } else if (ollama.online) {
+      listEl.textContent = 'Ollama 在线，但未检测到模型';
+    } else {
+      listEl.textContent = 'Ollama 离线 (' + (ollama.error || '无法连接') + ')';
+    }
+  } catch (e) {
+    document.getElementById('ollamaModelList').textContent = '检测失败';
+  }
+}
+
+// ===== Logout =====
+
+function doLogout() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('user');
+  window.location.href = 'login.html';
+}
+
+// ===== Utils =====
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+// ===== Init =====
+
+(async function init() {
+  try {
+    const user = JSON.parse(localStorage.getItem('user') || '{}');
+    document.getElementById('adminUserDisplay').textContent = '👤 ' + (user.username || '');
+  } catch(_) {}
+
+  // 尝试载入 Ollama 端点默认值
+  try {
+    const config = await apiGet('/api/admin/config');
+    if (config.ollama_endpoint) {
+      document.getElementById('ollamaEndpoint').value = config.ollama_endpoint;
+    }
+  } catch(_) {}
+
+  loadOverview();
+  loadUsers();
+})();
+</script>
+</body>
+</html>
